@@ -18,14 +18,23 @@ resource "aws_key_pair" "deployer" {
 }
 
 resource "aws_instance" "example" {
-  ami           = "ami-0b1b271ba3d0a22d8" # Amazon Linux 2 AMI (HVM), SSD Volume Type
-  instance_type = "t3.micro"
+  # AMI and instance type are defined in variables.tf
+  # Ensure the AMI is compatible with the chosen region
+  ami           = var.ami # Amazon Linux 2 AMI (HVM), SSD Volume Type
+  instance_type = var.instance_type
   key_name      = aws_key_pair.deployer.key_name
-
-  count = 2
 
   tags = {
     Name = "ExampleInstance"
   }
 }
 
+resource "aws_s3_bucket" "example_bucket" {
+  # Ensure the bucket name is globally unique
+  bucket = var.bucket_name
+
+  tags = {
+    Name        = "ExampleBucket"
+    Environment = "Dev"
+  }
+}
