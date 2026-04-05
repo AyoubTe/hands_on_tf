@@ -1,0 +1,15 @@
+# Terraform .gitignore file
+
+.terraform/
+
+keys/
+
+*.tfstate
+*.tfstate.backup
+.terraform.tfstate
+.terraform.tfstate.backup
+
+# Local .terraform directories
+**/.terraform/*
+.terraform.lock.hcl
+.terraform.tfstate.lock.info
